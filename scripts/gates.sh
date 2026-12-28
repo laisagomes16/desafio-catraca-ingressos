@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Gates: typecheck + testes automatizados, num Postgres descartável (projeto catraca-gates).
+# Gates: typecheck + testes automatizados, num Postgres descartável.
+# O projeto compose leva o nome da pasta, para que worktrees paralelas rodem gates ao mesmo tempo sem colidir.
 set -uo pipefail
 cd "$(dirname "$0")/.."
-COMPOSE="docker compose -f docker-compose.test.yml"
+SUFFIX=$(basename "$PWD" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9-\n' '-')
+COMPOSE="docker compose -p catraca-gates-${SUFFIX} -f docker-compose.test.yml"
 $COMPOSE up --build --abort-on-container-exit --exit-code-from tests
 rc=$?
 $COMPOSE down --remove-orphans --volumes >/dev/null 2>&1

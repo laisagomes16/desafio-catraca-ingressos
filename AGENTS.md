@@ -15,7 +15,7 @@ Leia isto antes de qualquer tarefa. O brief da fundadora está resumido no PRD (
 Produto em `http://localhost:3000`; API de parceiros em `http://localhost:3000/api/partner`.
 Chave de parceiro padrão: `catraca-parceiro-demo-2026`. Credenciais da seed: ver README.
 
-Os gates rodam num Postgres descartável (projeto compose `catraca-gates`), com `GATEWAY_DELAY_SCALE=0.01`.
+Os gates rodam num Postgres descartável (projeto compose `catraca-gates-<pasta>`, um por worktree), com `GATEWAY_DELAY_SCALE=0.01`.
 O modo padrão (`up.sh`) usa sempre os atrasos reais do brief (escala 1). Não mude isso.
 
 ## Stack e layout

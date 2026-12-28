@@ -7,5 +7,7 @@ if [[ "${1:-}" == "--volumes" ]]; then
 else
   docker compose down --remove-orphans
 fi
-# Garante que um eventual gates interrompido também não deixe nada rodando.
-docker compose -f docker-compose.test.yml down --remove-orphans --volumes >/dev/null 2>&1 || true
+# Garante que um eventual gates interrompido (projetos catraca-gates-*) também não deixe nada rodando.
+for p in $(docker ps -a --format '{{.Label "com.docker.compose.project"}}' | grep '^catraca-gates' | sort -u); do
+  docker compose -p "$p" -f docker-compose.test.yml down --remove-orphans --volumes >/dev/null 2>&1 || true
+done

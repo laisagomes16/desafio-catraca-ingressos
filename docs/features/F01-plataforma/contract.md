@@ -12,7 +12,7 @@
 - **F01-C2 — Seed carregada**: `curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -X POST -d 'email=organizador.a@catraca.dev&password=catraca123' $WEB/login`
   → `303 …/org`; idem `organizador.b@catraca.dev`; `participante@catraca.dev` → `303 …/`.
 - **F01-C3 — Derrubar encerra tudo**: `bash scripts/down.sh`; `curl -s -m 3 $WEB/` falha (sem resposta) e
-  `docker ps --filter label=com.docker.compose.project=catraca -q` e `… project=catraca-gates -q` vazios.
+  `docker ps --format "{{.Label \"com.docker.compose.project\"}}" | grep -c "^catraca"` → 0.
 - **F01-C4 — Subir de novo**: `bash scripts/up.sh` após o down → exit 0; F01-C2 continua valendo (seed idempotente).
 - **F01-C5 — Gates**: `bash scripts/gates.sh` → exit 0, imprime `GATES: OK`, e a saída lista testes `✔` (typecheck + `node:test`).
 - **F01-C6 — Cadastro de participante**: `curl -c j -X POST -d 'name=Ana&email=ana.<ts>@example.com&password=segredo1' $WEB/signup` → 303;
