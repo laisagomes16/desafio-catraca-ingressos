@@ -2,12 +2,60 @@
   "project": "catraca",
   "updatedAt": "2026-12-28",
   "features": {
-    "F01": { "name": "Plataforma base", "wave": 1, "status": "in_progress", "branch": "feat/f01-plataforma", "pr": null, "latestReport": null },
-    "F02": { "name": "Gestão de eventos", "wave": 2, "status": "specified", "branch": null, "pr": null, "latestReport": null },
-    "F03": { "name": "Motor de vendas e gateway simulado", "wave": 2, "status": "specified", "branch": null, "pr": null, "latestReport": null },
-    "F04": { "name": "Vitrine e compra do participante", "wave": 3, "status": "specified", "branch": null, "pr": null, "latestReport": null },
-    "F05": { "name": "API de parceiros", "wave": 3, "status": "specified", "branch": null, "pr": null, "latestReport": null },
-    "F06": { "name": "Operação do evento", "wave": 3, "status": "specified", "branch": null, "pr": null, "latestReport": null }
+    "F01": {
+      "name": "Plataforma base",
+      "wave": 1,
+      "status": "done",
+      "branch": "feat/f01-plataforma",
+      "pr": null,
+      "latestReport": "docs/features/F01-plataforma/reports/2026-12-28-1938-9d72eba.md"
+    },
+    "F02": {
+      "name": "Gestão de eventos",
+      "wave": 2,
+      "status": "specified",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    "F03": {
+      "name": "Motor de vendas e gateway simulado",
+      "wave": 2,
+      "status": "specified",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    "F04": {
+      "name": "Vitrine e compra do participante",
+      "wave": 3,
+      "status": "specified",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    "F05": {
+      "name": "API de parceiros",
+      "wave": 3,
+      "status": "specified",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    "F06": {
+      "name": "Operação do evento",
+      "wave": 3,
+      "status": "specified",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    }
   },
-  "statusLegend": ["specified", "in_progress", "in_review", "changes_requested", "done"]
+  "statusLegend": [
+    "specified",
+    "in_progress",
+    "in_review",
+    "changes_requested",
+    "done"
+  ]
 }
