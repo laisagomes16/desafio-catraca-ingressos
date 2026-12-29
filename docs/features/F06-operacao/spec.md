@@ -42,3 +42,10 @@ se `status ≠ 'published'` → 422 "Só eventos publicados podem ser cancelados
 `cancelEventTickets(tx, id)` — confirmados → estornados, pendentes → cancelados **na mesma transação** (bem antes dos 10 s).
 Respostas tardias do gateway são ignoradas por F03 (`WHERE status='pending'`). Irreversível: F02 já bloqueia editar/publicar cancelado.
 Sucesso → 303 para `/org/events/:id`.
+
+## Notas de implementação
+- As três seções são registradas uma única vez por processo (flag em `routes.ts`), mesmo que `operationsPlugin` seja registrado em vários apps (testes);
+  o registro de F02 é global ao módulo.
+- Rascunho: a seção `cancelar` mostra só o aviso "Só eventos publicados podem ser cancelados" (sem botão). Cancelar não publicado → 422 com a página de gestão e essa mensagem.
+- Check-in com código vazio → `Ingresso inválido para este evento` (1ª condição de R10).
+- Nenhum arquivo compartilhado foi alterado.
