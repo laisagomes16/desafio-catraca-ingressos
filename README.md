@@ -64,6 +64,7 @@ Cada pasta de feature tem `spec.md`, `plan.md`, `contract.md` e `reports/` (um a
 - Wave 1: [#1 F01](https://github.com/laisagomes16/desafio-catraca-ingressos/pull/1)
 - **Wave 2 (paralela)**: [#2 F02](https://github.com/laisagomes16/desafio-catraca-ingressos/pull/2) e [#3 F03](https://github.com/laisagomes16/desafio-catraca-ingressos/pull/3), mais [#4 integração (CF-03)](https://github.com/laisagomes16/desafio-catraca-ingressos/pull/4)
 - **Wave 3 (paralela)**: [#5 F04](https://github.com/laisagomes16/desafio-catraca-ingressos/pull/5), [#6 F05](https://github.com/laisagomes16/desafio-catraca-ingressos/pull/6) e [#7 F06](https://github.com/laisagomes16/desafio-catraca-ingressos/pull/7), mais [#8 integração (fluxo do avaliador + README)](https://github.com/laisagomes16/desafio-catraca-ingressos/pull/8)
+- Correção pós-teste na interface (Chrome): [#9 F02 — mensagem da página de gestão sempre visível](https://github.com/laisagomes16/desafio-catraca-ingressos/pull/9), reavaliada em `docs/features/F02-eventos/reports/2026-12-29-1146-c720060.md`
 
 ## Decisões
 

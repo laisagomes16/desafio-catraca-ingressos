@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "features": {
     "F01": {
       "name": "Plataforma base",
@@ -16,7 +16,10 @@
       "status": "done",
       "branch": "feat/f02-eventos",
       "pr": "https://github.com/laisagomes16/desafio-catraca-ingressos/pull/2",
-      "latestReport": "docs/features/F02-eventos/reports/2026-12-28-2130-6e7315a.md"
+      "latestReport": "docs/features/F02-eventos/reports/2026-12-29-1146-c720060.md",
+      "fixPRs": [
+        "https://github.com/laisagomes16/desafio-catraca-ingressos/pull/9"
+      ]
     },
     "F03": {
       "name": "Motor de vendas e gateway simulado",
