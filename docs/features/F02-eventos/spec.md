@@ -56,3 +56,13 @@ Evento inexistente **ou de outro organizador** → **404** com página "Evento n
 ## Página de gestão (layout)
 `<h1>{nome}</h1>`, status (`rascunho|publicado|cancelado`), data (`formatDisplayDate`), local, lotação, preço (`formatBRL`),
 formulário de edição (valores atuais; `formatInputDate`), botão Publicar, e em seguida cada `ManagementSection` registrada, em ordem.
+
+## Decisões de implementação (registradas durante a implementação)
+- Edição com sucesso → **303** para `/org/events/:id` (PRG), igual à publicação. Criação idem.
+- Ordem das verificações em `POST /org/events/:id` e `/publish`, todas dentro de `withTx` após `SELECT … FOR UPDATE`:
+  posse (404) → cancelado (422 "Evento cancelado não pode ser editado") → validação do formulário / status ≠ rascunho (422) → `occupiedSeats` (422).
+- Em erro de edição a página de gestão é reexibida (422) com os valores atuais do evento no formulário.
+- `parseEventForm(body, now?)` (validação pura) e os helpers do formulário (`eventFormFields`, `rawEventForm`, `rawFromEvent`, `sendNotFound`,
+  constantes `MSG_*`) ficam em `management.ts`, exportados como extras; não fazem parte da interface pública obrigatória.
+- `EventRecord.status` usa o tipo `EventStatus` de `src/lib.ts` (idêntico a `'draft' | 'published' | 'cancelled'`).
+- Nenhum arquivo compartilhado foi alterado (só `src/features/events/*`, `test/f02-events.test.ts` e esta spec).
