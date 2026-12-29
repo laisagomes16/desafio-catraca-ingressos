@@ -17,3 +17,9 @@ F03 (`purchaseTicket`, `PurchaseError`, `availableSeats`, `listTicketsByUser`).
 
 Cada linha de ingresso tem `data-ticket-code="<code>"` e a célula de status `data-status="<valor api>"` para facilitar verificação por script.
 O status é lido do banco a cada requisição — recarregar a página mostra o novo status (sem tempo real, fora de escopo).
+
+## Detalhes de implementação (decididos na implementação)
+- Na vitrine, a coluna de vagas mostra `Ingressos esgotados` quando `availableSeats = 0` (o link para o evento continua).
+- `POST /events/:id/purchase` de visitante → 302 para `/login?next=/events/:id` (volta à página do evento, não à URL do POST).
+- Em "Meus ingressos", "check-in realizado" fica numa coluna própria (Check-in), para a célula `data-status` conter só o rótulo do status.
+- O 409 de esgotado e o 422 de cartão inválido re-renderizam a página do evento (com a mensagem); nenhum arquivo compartilhado foi alterado.
