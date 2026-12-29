@@ -45,6 +45,8 @@ export function startGatewayWorker(intervalMs?: number): { stop: () => void };
 ## Compra (R06, R07) — algoritmo
 1. Validação **antes** de tocar no banco, nesta ordem: `buyerEmail` string que casa `EMAIL_RE`; `cardNumber` com `isValidCardNumber`.
    Falha → `PurchaseError('invalid_request')`. Nenhum ingresso é criado.
+   (Detalhes da implementação: o e-mail é comparado sem espaços nas pontas; `channel` fora de `web`/`partner` também é `invalid_request`.
+   `new PurchaseError(code, message?)`: sem mensagem, usa o texto padrão do código — `sold_out` → `Ingressos esgotados`.)
 2. `withTx`: `SELECT id, status, capacity, price_cents FROM events WHERE id = $1 FOR UPDATE`.
    - inexistente ou `status <> 'published'` → `event_not_available`.
    - `occupiedSeats(tx, id) >= capacity` → `sold_out`.
