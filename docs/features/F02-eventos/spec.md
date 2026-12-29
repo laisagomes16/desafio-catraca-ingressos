@@ -66,3 +66,8 @@ formulário de edição (valores atuais; `formatInputDate`), botão Publicar, e 
   constantes `MSG_*`) ficam em `management.ts`, exportados como extras; não fazem parte da interface pública obrigatória.
 - `EventRecord.status` usa o tipo `EventStatus` de `src/lib.ts` (idêntico a `'draft' | 'published' | 'cancelled'`).
 - Nenhum arquivo compartilhado foi alterado (só `src/features/events/*`, `test/f02-events.test.ts` e esta spec).
+
+## Ajuste pós-teste na interface (Chrome)
+No teste manual pelo navegador, depois de um POST na página de gestão (edição com erro, check-in de F06) o Chrome mantinha a
+rolagem e a mensagem do topo (`#flash` / `.error`) ficava fora da tela. `renderManagementPage` passa a incluir, só quando há
+`flash` ou `error`, um script de uma linha que desliga a restauração de rolagem e volta ao topo. Sem mensagem, nada muda.
