@@ -7,46 +7,46 @@
       "wave": 1,
       "status": "done",
       "branch": "feat/f01-plataforma",
-      "pr": null,
+      "pr": "https://github.com/laisagomes16/desafio-catraca-ingressos/pull/1",
       "latestReport": "docs/features/F01-plataforma/reports/2026-12-28-1938-9d72eba.md"
     },
     "F02": {
       "name": "Gestão de eventos",
       "wave": 2,
-      "status": "specified",
-      "branch": null,
-      "pr": null,
-      "latestReport": null
+      "status": "done",
+      "branch": "feat/f02-eventos",
+      "pr": "https://github.com/laisagomes16/desafio-catraca-ingressos/pull/2",
+      "latestReport": "docs/features/F02-eventos/reports/2026-12-28-2130-6e7315a.md"
     },
     "F03": {
       "name": "Motor de vendas e gateway simulado",
       "wave": 2,
-      "status": "specified",
-      "branch": null,
-      "pr": null,
-      "latestReport": null
+      "status": "done",
+      "branch": "feat/f03-vendas",
+      "pr": "https://github.com/laisagomes16/desafio-catraca-ingressos/pull/3",
+      "latestReport": "docs/features/F03-vendas/reports/2026-12-28-2131-6e7315a.md"
     },
     "F04": {
       "name": "Vitrine e compra do participante",
       "wave": 3,
-      "status": "specified",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feat/f04-vitrine",
       "pr": null,
       "latestReport": null
     },
     "F05": {
       "name": "API de parceiros",
       "wave": 3,
-      "status": "specified",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feat/f05-api-parceiros",
       "pr": null,
       "latestReport": null
     },
     "F06": {
       "name": "Operação do evento",
       "wave": 3,
-      "status": "specified",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feat/f06-operacao",
       "pr": null,
       "latestReport": null
     }
