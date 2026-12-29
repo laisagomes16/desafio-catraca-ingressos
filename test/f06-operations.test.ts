@@ -161,9 +161,12 @@ test('F06-AC1 / CF-14: mensagens de check-in de R10 com ingressos da vitrine e d
   assert.equal((await getTicket(pool, c2.id))?.checkedIn, false);
   assert.equal((await getTicket(pool, c3.id))?.checkedIn, false);
 
-  // API de parceiro (F05) lê o mesmo ingresso: checkedIn verdadeiro
-  const confirmedCheckedIn = await getDashboard(pool, e1);
-  assert.equal(confirmedCheckedIn.checkins, 1);
+  // getTicket (lido também pela API de parceiros de F05) e o painel refletem o check-in
+  const d = await getDashboard(pool, e1);
+  assert.equal(d.checkins, 1);
+  assert.equal(d.confirmed, 1);
+  assert.equal(d.pending, 1);
+  assert.equal(d.available, 1);
 });
 
 test('F06-AC1: precedência de R10 — inválido > evento cancelado > não confirmado > já utilizado', async () => {
