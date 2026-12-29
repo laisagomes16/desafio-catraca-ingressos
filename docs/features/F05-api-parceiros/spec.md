@@ -13,7 +13,9 @@ Consome: F01 (`config.partnerApiKey`, `formatApiDate`), F02 (`listPublishedEvent
 - **Corpo inválido** (JSON malformado, sem `Content-Type` JSON, campo faltando, tipos errados, e-mail mal formado, cartão ≠ 16 dígitos)
   → `422 {"error":"invalid_request"}`. Erros de parse do Fastify são convertidos por `setErrorHandler` do escopo (nunca 400/415).
 - Ordem dos erros da compra (após a chave): 422 → 404 `event_not_available` → 409 `sold_out` — a mesma ordem de `purchaseTicket`.
-- Rota de 404 desconhecida dentro do prefixo também exige chave.
+- Rota desconhecida dentro do prefixo também exige chave; com chave válida → `404 {"error":"not_found"}`. Erro inesperado → `500 {"error":"internal_error"}`.
+- "Sem Content-Type JSON" inclui `application/x-www-form-urlencoded` (que o `@fastify/formbody` global parsearia): a rota checa o Content-Type e responde 422.
+- Comparação da chave em tempo constante: `timingSafeEqual` sobre os SHA-256 da chave enviada e da configurada (não vaza o comprimento).
 
 ## Rotas e formatos (exatos)
 - `GET /api/partner/events` → `200` array de `{ id, name, startsAt, priceCents, availableSeats }`; `startsAt` com `formatApiDate` (`…-03:00`);
