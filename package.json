@@ -1,0 +1,29 @@
+{
+  "name": "catraca",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.ts\"",
+    "gates:inner": "npm run typecheck && npm test",
+    "up": "bash scripts/up.sh",
+    "down": "bash scripts/down.sh",
+    "gates": "bash scripts/gates.sh"
+  },
+  "dependencies": {
+    "@fastify/formbody": "^9.0.2",
+    "fastify": "^5.12.10",
+    "fastify-plugin": "^6.0.1",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.1.2"
+  }
+}
