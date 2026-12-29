@@ -1,5 +1,5 @@
 import type { FastifyReply, FastifyRequest } from 'fastify';
-import { html, sendPage, type SafeHtml } from '../../html.ts';
+import { html, raw, sendPage, type SafeHtml } from '../../html.ts';
 import {
   EVENT_STATUS_LABEL, formatBRL, formatDisplayDate, formatInputDate, parseBRLToCents, parseLocalDateTime,
 } from '../../lib.ts';
@@ -79,6 +79,12 @@ export function sendNotFound(req: FastifyRequest, reply: FastifyReply): FastifyR
   return sendPage(reply, MSG_NOT_FOUND, req.user, html`<h1>${MSG_NOT_FOUND}</h1><p><a href="/org">Voltar aos meus eventos</a></p>`, 404);
 }
 
+/**
+ * Depois de um POST (check-in, edição), o navegador mantém a rolagem e a mensagem do topo ficaria fora da tela.
+ * Com flash ou erro, a página volta ao topo ao carregar (achado no teste pela interface no Chrome).
+ */
+const SCROLL_TO_TOP = raw('<script>history.scrollRestoration="manual";addEventListener("load",function(){setTimeout(function(){window.scrollTo(0,0)},0)});</script>');
+
 /** Página de gestão do evento (R04). */
 export async function renderManagementPage(
   req: FastifyRequest, reply: FastifyReply, event: EventRecord,
@@ -113,6 +119,7 @@ export async function renderManagementPage(
     <section id="event-publish">
       <form method="post" action="/org/events/${id}/publish"><button type="submit">Publicar</button></form>
     </section>` : ''}
-    ${rendered}`;
+    ${rendered}
+    ${opts.flash || opts.error ? SCROLL_TO_TOP : ''}`;
   return sendPage(reply, event.name, req.user, body, opts.status ?? 200);
 }

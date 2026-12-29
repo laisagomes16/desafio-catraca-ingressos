@@ -333,3 +333,13 @@ test('CF-01: organizador entra pela tela de F01 e cria evento em /org; participa
   const r = await pool.query(`SELECT count(*)::int AS n FROM events WHERE name = 'DoParticipante'`);
   assert.equal(r.rows[0].n, 0);
 });
+
+test('F02-AC4: com mensagem (flash ou erro) a página de gestão volta ao topo; sem mensagem, não', async () => {
+  const id = await createEvent(cookieA, { capacity: 2 });
+  const plain = await get(`/org/events/${id}`, cookieA);
+  assert.doesNotMatch(plain.body, /window\.scrollTo\(0,0\)/);
+  const err = await post(`/org/events/${id}`, cookieA, evForm({ startsAt: PAST }));
+  assert.equal(err.statusCode, 422);
+  assert.match(err.body, /class="error"/);
+  assert.match(err.body, /window\.scrollTo\(0,0\)/);
+});
