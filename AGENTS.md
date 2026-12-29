@@ -10,7 +10,7 @@ Leia isto antes de qualquer tarefa. O brief da fundadora está resumido no PRD (
 | Subir tudo (build, schema, seed) | `bash scripts/up.sh` (ou `npm run up`) |
 | Derrubar tudo | `bash scripts/down.sh` (`--volumes` apaga o banco) |
 | Gates (typecheck + testes) | `bash scripts/gates.sh` (ou `npm run gates`) |
-| Fluxo do avaliador ponta a ponta (com o produto no ar; criado na integração final) | `bash scripts/flow.sh` |
+| Fluxo do avaliador ponta a ponta (com o produto no ar) | `bash scripts/flow.sh` |
 
 Produto em `http://localhost:3000`; API de parceiros em `http://localhost:3000/api/partner`.
 Chave de parceiro padrão: `catraca-parceiro-demo-2026`. Credenciais da seed: ver README.
